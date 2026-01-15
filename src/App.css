@@ -1,0 +1,156 @@
+.app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Title Screen */
+.title-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.title-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(255, 225, 53, 0.3) 0%, transparent 70%);
+  animation: pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+.floating-bananas {
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-banana {
+  position: absolute;
+  animation: float 8s ease-in-out infinite;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 10px rgba(255, 225, 53, 0.5));
+}
+
+.banana-0 { top: 10%; left: 10%; animation-delay: 0s; }
+.banana-1 { top: 20%; right: 15%; animation-delay: 1s; }
+.banana-2 { top: 60%; left: 5%; animation-delay: 2s; }
+.banana-3 { top: 70%; right: 10%; animation-delay: 3s; }
+.banana-4 { top: 30%; left: 20%; animation-delay: 4s; }
+.banana-5 { top: 80%; left: 25%; animation-delay: 5s; }
+.banana-6 { top: 15%; right: 25%; animation-delay: 6s; }
+.banana-7 { top: 50%; right: 20%; animation-delay: 7s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(10deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(20px) rotate(-10deg); }
+}
+
+.game-title {
+  font-size: 5rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  text-shadow: 0 0 30px rgba(255, 225, 53, 0.5);
+}
+
+.title-banana {
+  background: linear-gradient(135deg, #FFE135 0%, #FFC107 50%, #FF9800 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.1em;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.title-fling {
+  background: linear-gradient(135deg, #fff 0%, #f0f0f0 50%, #ddd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.2em;
+  font-size: 4rem;
+}
+
+@keyframes shimmer {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.3); }
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.5em;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+}
+
+.start-btn {
+  position: relative;
+  padding: 1.2rem 3rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #FFE135 0%, #FFC107 50%, #FF9800 100%);
+  color: #333;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0 10px 40px rgba(255, 193, 7, 0.4);
+}
+
+.start-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 20px 60px rgba(255, 193, 7, 0.6);
+}
+
+.start-btn:active {
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-glow {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: btnShine 3s infinite;
+}
+
+@keyframes btnShine {
+  0% { left: -100%; }
+  50%, 100% { left: 100%; }
+}
+
+.instructions-preview {
+  margin-top: 3rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+}
+
+.instructions-preview p {
+  margin: 0.5rem 0;
+}
